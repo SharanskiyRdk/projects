@@ -1,0 +1,178 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #b7e7f9 0%, #e3f2fd 100%);
+    display: flex;
+    flex-direction: column;
+}
+
+.subject-selection-page {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 40px 20px;
+}
+
+.subjects-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 50px 60px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 106, 255, 0.15);
+    width: 480px;
+    position: relative;
+}
+
+.subjects-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #009de0, #3649e0, #0020b3);
+    border-radius: 20px 20px 0 0;
+}
+
+.page-title {
+    color: #004f75;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-subtitle {
+    color: #666;
+    font-size: 15px;
+    margin-bottom: 35px;
+    line-height: 1.4;
+}
+
+.subject-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    background: linear-gradient(135deg, #3649e0, #0020b3);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 15px 25px;
+    margin: 12px auto;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    width: 80%; /* теперь кнопка немного уже */
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(54, 73, 224, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.subject-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.subject-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(54, 73, 224, 0.4);
+}
+
+.subject-btn:hover::before {
+    left: 100%;
+}
+
+.subject-icon {
+    font-size: 24px;
+    margin-right: 15px;
+    width: 30px;
+    text-align: center;
+}
+
+.subject-text {
+    text-align: left;
+    flex: 1;
+}
+
+.subject-desc {
+    font-size: 12px;
+    opacity: 0.8;
+    font-weight: normal;
+    margin-top: 2px;
+}
+
+.back-btn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: #009de0;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 22px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0, 157, 224, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+}
+
+.back-btn:hover {
+    background: #007bb5;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 157, 224, 0.4);
+}
+
+.back-btn::before {
+    content: '←';
+    font-size: 16px;
+}
+
+.decoration {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0, 157, 224, 0.1), rgba(54, 73, 224, 0.05));
+    z-index: 0;
+}
+
+.decoration-1 {
+    top: -80px;
+    right: -80px;
+    width: 250px;
+    height: 250px;
+}
+
+.decoration-2 {
+    bottom: -100px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+}
+
+@media (max-width: 768px) {
+    .subjects-card {
+        width: 90%;
+        padding: 40px 25px;
+    }
+
+    .subject-btn {
+        width: 100%;
+        font-size: 16px;
+    }
+}

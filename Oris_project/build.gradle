@@ -1,0 +1,68 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group = 'ru.itis'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    // === СЕРВЛЕТЫ и JSP (для Tomcat 9) ===
+    compileOnly 'javax.servlet:javax.servlet-api:4.0.1'
+    compileOnly 'javax.servlet.jsp:javax.servlet.jsp-api:2.3.3'
+    implementation 'javax.servlet:jstl:1.2'
+
+    // === JDBC и SPRING JDBC ===
+    implementation 'org.postgresql:postgresql:42.7.4'
+    implementation 'org.springframework:spring-jdbc:6.1.6'
+    implementation 'org.springframework:spring-core:6.1.6'
+    implementation 'org.springframework:spring-beans:6.1.6'
+    implementation 'org.springframework:spring-context:6.1.6'
+
+    // === HIKARI CONNECTION POOL ===
+    implementation 'com.zaxxer:HikariCP:5.1.0'
+
+    // === LOMBOK ===
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+    annotationProcessor 'org.projectlombok:lombok:1.18.32'
+
+    // === ЛОГИРОВАНИЕ ===
+    implementation 'org.slf4j:slf4j-api:2.0.16'
+    runtimeOnly 'org.slf4j:slf4j-simple:2.0.16'
+
+    // === ТЕСТИРОВАНИЕ ===
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    implementation 'org.jsoup:jsoup:1.17.1'
+
+    implementation 'de.mkammerer:argon2-jvm:2.11'
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+war {
+    archiveFileName = 'ege-site.war'
+    from 'src/main/webapp'
+}
+
+task deployToTomcat(type: Copy) {
+    dependsOn war
+    from("$buildDir/libs/ege-site.war")
+    into("C:/tomcat9/apache-tomcat-9.0.111/webapps")
+}
